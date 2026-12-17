@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# API routes (Netlify Functions, added in a later milestone) must be declared
+# before the SPA fallback below.
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,309 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@source "./pages";
+@source "./components";
+@source "./lib";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* EchoMind design tokens. Every colour in the UI is read from these variables. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f6;
+  --ink: #14243d;
+  --ink-2: #64748b;
+  --ink-3: #8a96a8;
+  --accent: #2457d6;
+  --accent-hover: #1d48b5;
+  --accent-soft: #eaf0fc;
+  --line: #e2e6ed;
+  --line-strong: #cfd5df;
+  --success: #16805b;
+  --success-soft: #e7f4ee;
+  --warning: #b7791f;
+  --warning-soft: #fbf3e4;
+  --error: #dc2626;
+  --error-soft: #fdecec;
+
+  /* chart series, validated for colour-vision deficiency (adjacent pairs) */
+  --series-1: #2457d6;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --grid: #edf0f4;
+}
+
+.dark {
+  --bg: #0f1623;
+  --surface: #151e2d;
+  --surface-muted: #1b2638;
+  --ink: #e6ebf2;
+  --ink-2: #9aa7ba;
+  --ink-3: #74829a;
+  --accent: #5b86ee;
+  --accent-hover: #7398f1;
+  --accent-soft: #1d2b48;
+  --line: #263247;
+  --line-strong: #33415a;
+  --success: #3fb68a;
+  --success-soft: #15302a;
+  --warning: #d9a145;
+  --warning-soft: #33291a;
+  --error: #f06464;
+  --error-soft: #3a1d22;
+
+  --series-1: #5b86ee;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --grid: #222d40;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+* {
+  border-color: var(--line);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recharts: keep axis text in the text tokens */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--ink-2);
+  font-size: 11px;
+}
+.recharts-surface:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* AI Agent response formatting */
+
+.agent-markdown {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+.agent-markdown h1,
+.agent-markdown h2,
+.agent-markdown h3 {
+  font-weight: 600;
+  color: var(--ink);
+  margin: 20px 0 10px;
+}
+
+.agent-markdown h1 {
+  font-size: 22px;
+}
+
+.agent-markdown h2 {
+  font-size: 18px;
+}
+
+.agent-markdown h3 {
+  font-size: 16px;
+}
+
+.agent-markdown p {
+  margin-bottom: 12px;
+}
+
+.agent-markdown strong {
+  font-weight: 600;
+}
+
+.agent-markdown ul,
+.agent-markdown ol {
+  padding-left: 24px;
+  margin: 12px 0;
+}
+
+.agent-markdown ul {
+  list-style-type: disc;
+}
+
+.agent-markdown ol {
+  list-style-type: decimal;
+}
+
+.agent-markdown li {
+  margin-bottom: 6px;
+}
+
+.agent-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.agent-markdown th,
+.agent-markdown td {
+  border: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.agent-markdown th {
+  background: var(--surface-muted);
+  font-weight: 600;
+}
+
+.agent-markdown hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+
+.agent-markdown blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  color: var(--ink-2);
+  margin: 12px 0;
+}
+
+/* AI response table improvements */
+
+.agent-markdown {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: break-word;
+}
+
+.agent-markdown table {
+  width: 100%;
+  min-width: 850px;
+  table-layout: auto;
+}
+
+.agent-markdown th,
+.agent-markdown td {
+  min-width: 120px;
+  word-break: normal;
+  overflow-wrap: break-word;
+  padding: 12px 14px;
+  line-height: 1.6;
+}
+
+.agent-markdown th:first-child,
+.agent-markdown td:first-child {
+  min-width: 40px;
+  width: 40px;
+}
+
+.agent-markdown tbody tr:hover {
+  background: var(--surface-muted);
+}
+.comparison-markdown p {
+  margin-bottom: 12px;
+}
+
+.comparison-markdown h1,
+.comparison-markdown h2,
+.comparison-markdown h3 {
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 10px;
+}
+
+.comparison-markdown ul,
+.comparison-markdown ol {
+  padding-left: 24px;
+  margin-bottom: 14px;
+}
+
+.comparison-markdown ul {
+  list-style-type: disc;
+}
+
+.comparison-markdown ol {
+  list-style-type: decimal;
+}
+
+.comparison-markdown li {
+  margin-bottom: 8px;
+}
+
+.comparison-markdown table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.comparison-markdown th,
+.comparison-markdown td {
+  border: 1px solid var(--line);
+  padding: 10px;
+  min-width: 120px;
+  vertical-align: top;
+}
+
+.comparison-markdown th {
+  background: var(--surface-muted);
+  font-weight: 600;
+}
+
+.comparison-markdown hr {
+  margin: 20px 0;
+  border-color: var(--line);
+}

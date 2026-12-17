@@ -1,0 +1,6 @@
+HI iam pavani studying btech cse at KL university
+iam currently in my second year of btech cse.
+today i've learnt how to setup git
+
+here iam adding some git commands
+
